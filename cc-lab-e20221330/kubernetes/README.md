@@ -2,10 +2,10 @@
 
 Copy this template to `cc-lab-YOUR_ID/kubernetes/README.md` in your own repository. Follow [the instructions](kubernetes-instruction.md). Put your screenshots in `kubernetes/images/`, your application files in `kubernetes/app/` and your YAML files in `kubernetes/k8s/`.
 
-- **Student name:**
-- **Student ID:**
-- **Learner Lab user name:**
-- **Date completed:**
+- **Student name: soth Pichpanha
+- **Student ID: e20221330
+- **Learner Lab user name: sothpichpanha
+- **Date completed: 25-12-2026
 
 ---
 
@@ -63,11 +63,11 @@ Copy this template to `cc-lab-YOUR_ID/kubernetes/README.md` in your own reposito
 
 ## Questions
 
-1. You deleted a pod and a new one appeared. Which Kubernetes object made that happen, and how did it know that a pod was missing?
-2. You scaled to five pods, but after you applied version 2 there were three. Why? What should you change to keep five?
-3. The site kept answering during the update to version 2. Explain the part of the `readinessProbe` in this.
-4. `service.yaml` is the same file in both parts. What did it create on your computer, and what did it create on AWS?
-5. Compare EKS with the ECS service on Fargate from Lab 9. Name one thing you had to manage in this lab that Fargate managed for you, and one advantage of using Kubernetes.
+1. The Deployment made a replacement pod. It continuously compares the actual pods with its desired state (including the pod count and labels) and creates a pod when one is missing.
+2. Applying version 2 reapplied the Deployment's desired replica count of three, so Kubernetes scaled the pods back from five. Change `spec.replicas` to `5` in `deployment.yaml` before applying it to keep five pods.
+3. The `readinessProbe` sends an HTTP request to `/whoami` on port 80. Kubernetes only considers a pod ready when that check succeeds, so the Service routes traffic only to ready pods while the new version starts and old pods are replaced.
+4. The `LoadBalancer` Service exposes the app on port 8080 and forwards traffic to container port 80. On Docker Desktop it makes the service accessible locally; on AWS, EKS provisions an AWS load balancer with a DNS address for external access.
+5. In this lab, we had to manage the EC2 worker nodes and node group; ECS Fargate managed the compute infrastructure for us. Kubernetes provides a portable, declarative way to deploy and manage workloads across different environments.
 
 ## Problems and how I solved them (optional)
 
@@ -77,8 +77,8 @@ One suggestion an AI tool gave you and how you checked it.
 
 ## Clean up
 
-- [ ] Application deleted with `kubectl delete -f k8s/`, and the load balancer is gone.
-- [ ] Node group `tickets-nodes` deleted, then cluster `tickets-eks` deleted.
-- [ ] ECR repository `tickets-web` deleted.
-- [ ] No EC2 instance is running.
-- [ ] Local application deleted and the Docker Desktop cluster stopped.
+- [x] Application deleted with `kubectl delete -f k8s/`, and the load balancer is gone.
+- [x] Node group `tickets-nodes` deleted, then cluster `tickets-eks` deleted.
+- [x] ECR repository `tickets-web` deleted.
+- [x] No EC2 instance is running.
+- [x] Local application deleted and the Docker Desktop cluster stopped.
